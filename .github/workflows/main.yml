@@ -1,13 +1,19 @@
 name: CI
 
-on: 
+on:
   # push: -- just run on PRs for now
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build_target_branch:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
 
     services:
       postgres:
@@ -48,12 +54,14 @@ jobs:
       - name: Build and test branch
         uses: ./.github/actions/build-and-test-branch
         with:
-          secrets: ${{ toJSON(secrets) }}
           project-name: 'bcfms'
           branch-type: 'target'
 
   build_feature_branch:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
 
     services:
       postgres:
@@ -94,13 +102,15 @@ jobs:
       - name: Build and test branch
         uses: ./.github/actions/build-and-test-branch
         with:
-          secrets: ${{ toJSON(secrets) }}
           project-name: 'bcfms'
           branch-type: 'feature'
 
   check_frontend_coverage:
     runs-on: ubuntu-latest
     needs: [build_feature_branch, build_target_branch]
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
 
@@ -246,6 +256,9 @@ jobs:
   check_python_coverage:
     runs-on: ubuntu-latest
     needs: [build_feature_branch, build_target_branch]
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
 

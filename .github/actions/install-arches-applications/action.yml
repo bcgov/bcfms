@@ -1,8 +1,5 @@
 name: 'Install Arches Applications'
 description: 'Manually edit this file to install all Arches Applications declared in settings.py, but not declared in `pyproject.toml`'
-inputs: 
-  secrets:
-    description: 'Secrets from main.yml as JSON'
 runs:
   using: 'composite'
   steps:
@@ -19,8 +16,12 @@ runs:
     #   uses: actions/checkout@v4
     #   with:
     #     repository: ${my_arches_application_repository}/${my_arches_application_name}
-    #     token: ${{ fromJSON(inputs.secrets).${my_github_personal_access_token} }}
+    #     token: ${{ inputs.github-pat }}
     #     path: ${my_arches_application_name}
+    #
+    # Note: when adding a private application, declare a named input above (e.g.
+    # github-pat) and thread it through build-and-test-branch/action.yml and
+    # main.yml rather than passing toJSON(secrets).
 
     # - name: Install ${my_arches_application_name}
     #   run: |
